@@ -1,6 +1,5 @@
 <!doctype html>
 
-<!-- Curve Technologies homepage, adapted from the Go homepage. -->
 <html lang="en">
     <head>
         <meta charset="utf-8" />
@@ -138,9 +137,27 @@
                 height: 3.5rem;
                 justify-content: space-between;
             }
+            .Header-brand {
+                align-items: center;
+                display: flex;
+                gap: 0.75rem;
+                text-decoration: none;
+            }
             .Header-logo {
                 height: 3rem;
                 width: 3rem;
+            }
+            /* The name shows beside the logo once there's room for it. */
+            .Header-name {
+                display: none;
+                font-size: 1.125rem;
+                font-weight: 500;
+                white-space: nowrap;
+            }
+            @media (min-width: 40rem) {
+                .Header-name {
+                    display: inline;
+                }
             }
             .Header-contact {
                 font-weight: 500;
@@ -233,28 +250,28 @@
             }
 
             /* Sections and cards */
-            .WhyGo,
-            .GettingStartedGo {
+            .Features,
+            .Contact {
                 padding: var(--section-y) 0;
             }
             /* Differentiators sits on its own band so it reads apart from Services. */
             .Differentiators {
                 background: var(--panel);
             }
-            .Differentiators .WhyGo-reason {
+            .Differentiators .Features-reason {
                 background: var(--ink);
             }
-            .WhyGo-headerH2,
-            .GettingStartedGo-headerH2 {
+            .Features-headerH2,
+            .Contact-headerH2 {
                 font-size: 1.5rem;
             }
             @media (min-width: 48rem) {
-                .WhyGo-headerH2,
-                .GettingStartedGo-headerH2 {
+                .Features-headerH2,
+                .Contact-headerH2 {
                     font-size: 1.875rem;
                 }
             }
-            .WhyGo-reasons {
+            .Features-reasons {
                 display: grid;
                 gap: 1.5rem;
                 grid-template-columns: 1fr;
@@ -263,46 +280,46 @@
                 padding: 0;
             }
             @media (min-width: 60rem) {
-                .WhyGo-reasons {
+                .Features-reasons {
                     grid-template-columns: repeat(3, 1fr);
                 }
             }
-            .WhyGo-reason {
+            .Features-reason {
                 background: var(--panel);
                 border: 1px solid var(--line);
                 border-radius: 0.25rem;
             }
-            .WhyGo-reasonDetails {
+            .Features-reasonDetails {
                 padding: 1.5rem;
             }
             @media (min-width: 48rem) {
-                .WhyGo-reasonDetails {
+                .Features-reasonDetails {
                     padding: 2rem;
                 }
             }
-            .WhyGo-reasonIcon img,
-            .WhyGo-reasonIcon svg {
+            .Features-reasonIcon img,
+            .Features-reasonIcon svg {
                 color: var(--text);
                 height: 2.25rem;
                 width: auto;
             }
-            .WhyGo-reasonTitle {
+            .Features-reasonTitle {
                 font-size: 1.125rem;
                 margin-top: 1.25rem;
             }
-            .WhyGo-reasonText p {
+            .Features-reasonText p {
                 color: var(--text-2);
                 margin-top: 0.75rem;
                 max-width: 40rem;
             }
 
             /* Let's talk */
-            .GettingStartedGo-headerDesc {
+            .Contact-headerDesc {
                 color: var(--text-2);
                 margin-top: 1rem;
                 max-width: 36rem;
             }
-            .GettingStartedGo-ctas {
+            .Contact-ctas {
                 margin-top: 1.75rem;
             }
 
@@ -379,8 +396,9 @@
                 Skip to main content
             </a>
             <nav class="Header-nav Container">
-                <a href="#top">
-                    <img alt="Curve" class="Header-logo" src="assets/logo.svg" />
+                <a aria-label="Curve Technologies" class="Header-brand" href="#top">
+                    <img alt="" class="Header-logo" src="assets/logo.svg" />
+                    <span class="Header-name">Curve Technologies</span>
                 </a>
                 <a class="Header-contact" href="mailto:sales@curvetechnologies.org"
                     >Contact</a
@@ -415,19 +433,19 @@
                         </div>
                     </div>
                 </section>
-                <section class="WhyGo" id="capabilities">
-                    <div class="WhyGo-gridContainer Container">
-                        <div class="WhyGo-header">
-                            <h2 class="WhyGo-headerH2">Our Services</h2>
+                <section class="Features" id="capabilities">
+                    <div class="Features-gridContainer Container">
+                        <div class="Features-header">
+                            <h2 class="Features-headerH2">Our Services</h2>
                         </div>
-                        <ul class="WhyGo-reasons">
+                        <ul class="Features-reasons">
                             <li
-                                class="WhyGo-reason"
+                                class="Features-reason"
                                 id="custom-software-engineering"
                             >
-                                <div class="WhyGo-reasonDetails">
+                                <div class="Features-reasonDetails">
                                     <div
-                                        class="WhyGo-reasonIcon"
+                                        class="Features-reasonIcon"
                                         role="presentation"
                                     >
                                         <img
@@ -435,8 +453,8 @@
                                             src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAzNiAyNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTcuNzY0NjUgMTEuODI3M0wxNC44MjM1IDguNDcwNThWOS43ODM2OEw5LjIyNDM2IDEyLjMzNzdWMTIuMzY2OUwxNC44MjM1IDE0LjkzNTlWMTYuMjM1M0w3Ljc2NDY1IDEyLjg3ODZWMTEuODI3M1oiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggZD0iTTE2LjIzNTQgMTUuNTI5NEwxOS4zNjc0IDUuNjQ3MDlIMjAuNDcwNkwxNy4zMzkxIDE1LjUyOTRIMTYuMjM1NFoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggZD0iTTI4LjIzNTMgMTIuOTA3OEwyMS4xNzY1IDE2LjIzNTNWMTQuOTM1OUwyNi44NjU3IDEyLjM2NjlWMTIuMzM4M0wyMS4xNzY1IDkuNzY5MzdWOC40NzA1OEwyOC4yMzUzIDExLjc5ODFWMTIuOTA3OFoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggZD0iTTM0LjIwMDMgMjRIMS44MDAzMUwwIDIyLjU4ODNIMzZMMzQuMjAwMyAyNFoiIGZpbGw9IiNGRkZGRkYiLz4KPHBhdGggZD0iTTMzLjg4MTggMjEuODgyNEgzMi43NTVWMS40NDQyM0MzMi43NTUgMS4yNjM3IDMyLjYwMDcgMS4xMTA5NSAzMi40MTcgMS4xMTA5NUgzLjU4MjVDMy4zOTk0IDEuMTEwOTUgMy4yNDQ0NiAxLjI2MzE1IDMuMjQ0NDYgMS40NDQyM1YyMS44ODI0SDIuMTE3NjhWMS40NDQyM0MyLjExNzY4IDAuNjQ3NjgzIDIuNzc0NTkgMCAzLjU4MjUgMEgzMi40MTc2QzMzLjIyNTUgMCAzMy44ODI0IDAuNjQ3NjgzIDMzLjg4MjQgMS40NDQyM1YyMS44ODI0SDMzLjg4MThaIiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIGQ9Ik0xNC41MDg5IDIxLjg4MjNIMFYyMi41ODgySDE1LjUyOTRDMTUuMDA5NSAyMi41ODgyIDE0LjU5MzUgMjIuMjc4NiAxNC41MDg5IDIxLjg4MjNaIiBmaWxsPSIjRkZGRkZGIi8+CjxwYXRoIGQ9Ik0yMS40OTA1IDIxLjg4MjNDMjEuNDA1OSAyMi4yNzg2IDIwLjk5MDUgMjIuNTg4MiAyMC40NzA2IDIyLjU4ODJIMzZWMjEuODgyM0gyMS40OTA1WiIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4K"
                                         />
                                     </div>
-                                    <div class="WhyGo-reasonText">
-                                        <h3 class="WhyGo-reasonTitle">
+                                    <div class="Features-reasonText">
+                                        <h3 class="Features-reasonTitle">
                                             Custom Software Engineering
                                         </h3>
                                         <p>
@@ -452,10 +470,10 @@
                                     </div>
                                 </div>
                             </li>
-                            <li class="WhyGo-reason" id="systems-integration">
-                                <div class="WhyGo-reasonDetails">
+                            <li class="Features-reason" id="systems-integration">
+                                <div class="Features-reasonDetails">
                                     <div
-                                        class="WhyGo-reasonIcon"
+                                        class="Features-reasonIcon"
                                         role="presentation"
                                     >
                                         <img
@@ -463,8 +481,8 @@
                                             src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIHZpZXdCb3g9IjAgMCAzNiAzNiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zNS45ODA0IDE3LjIzNzJDMzUuOTcwOCAxNy4wMDcyIDM1Ljk1NDggMTYuNzc5MiAzNS45MzY0IDE2LjU1MTZWMTYuNTQ0NEgzNS45MzZDMzUuMjMyOCA3Ljc3NzIgMjguMjIyNSAwLjc2NzYgMTkuNDU1IDAuMDYzNkgxOS40NTNDMTkuMjIzNCAwLjA0NTIgMTguOTkzIDAuMDI5MiAxOC43NjEgMC4wMTkyQzE4LjUwOTQgMC4wMDcyIDE4LjI1NyAwIDE4LjAwMjYgMEgxNy45OTk4SDE3Ljk5N0MxNy43NDI2IDAgMTcuNDg5OCAwLjAwNzYgMTcuMjM4NiAwLjAxOTZDMTcuMDA2MiAwLjAyOTIgMTYuNzc1NCAwLjA0NTYgMTYuNTQ1NCAwLjA2NDRIMTYuNTQ1QzcuNTQ3NDUgMC43OSAwLjM5ODQxMyA4LjE1MDggMC4wMTkyMDA2IDE3LjIzNjRDMC4wMDc2MDAyNSAxNy40ODc2IDAgMTcuNzQwNCAwIDE3Ljk5NDhWMTcuOTk3NlYxOC4wMDA4VjE4LjAwOTJDMCAxOC4yNjMyIDAuMDA4MDAwMjcgMTguNTE1NiAwLjAyMDAwMDcgMTguNzY2OEMwLjQwNjAxNCAyNy44NTIgNy41NDk4NSAzNS4yMDg0IDE2LjU0NDYgMzUuOTM1NkwxNi41NDY4IDM1LjkzNTdMMTYuNTUxIDM1LjkzNkMxNi43Nzk0IDM1Ljk1NDQgMTcuMDA5IDM1Ljk3MDggMTcuMjQwMiAzNS45ODA0QzE3LjQ5MSAzNS45OTIgMTcuNzQzIDM2IDE3Ljk5NyAzNkgxNy45OTk4SDE4LjAwMjZDMTguMjU3OCAzNiAxOC41MTEgMzUuOTkyNCAxOC43NjI2IDM1Ljk4MDhDMTguOTkzNCAzNS45NzEyIDE5LjIyMTggMzUuOTU0OCAxOS40NTA2IDM1LjkzNjhDMTkuNDUyMiAzNS45MzY0IDE5LjQ1MzggMzUuOTM2NCAxOS40NTUgMzUuOTM2NEMyOC40NDY5IDM1LjIxMzYgMzUuNTkzNiAyNy44NTQ4IDM1Ljk4IDE4Ljc2NzJDMzUuOTkyIDE4LjUxNiAzNiAxOC4yNjM2IDM2IDE4LjAwOTJWMTguMDAwOFYxNy45OTc2VjE3Ljk5NDhDMzUuOTk5NiAxNy43NDA4IDM1Ljk5MjQgMTcuNDg4NCAzNS45ODA0IDE3LjIzNzJaTTEyLjgwNjQgMi4zMTJDMTEuNDUwOCAzLjYyIDEwLjI5NzUgNS40MzcyIDkuNDE0NzEgNy42MTg0QzguNTQ1NDggNy43MTE2IDcuODY1ODYgOC40Mzg4IDcuODY1ODYgOS4zMzMyQzcuODY1ODYgOS4zMzkzOCA3Ljg2Njc3IDkuMzQ1NDQgNy44Njc2OCA5LjM1MTUyQzcuODY4NDggOS4zNTY4NSA3Ljg2OTI4IDkuMzYyMTggNy44Njk0NiA5LjM2NzZDNS41NjA1OSAxMC4yODQ0IDMuNjMxNzIgMTEuNTAzNiAyLjI2NDg4IDEyLjkzMDRDMy44ODA1MyA3LjkyODQgNy44MjE4NiAzLjk2NzYgMTIuODA2NCAyLjMxMlpNNy41OTI2NSAxNi41MTA0QzcuNjg3ODYgMTQuNDQyIDcuOTU5ODcgMTIuNDc2IDguNDEzNDggMTAuNjc5NkM0Ljk1ODE3IDEyLjAyMjggMi40OTg4OCAxNC4wNyAxLjczNDQ2IDE2LjQzNTZDMi4xMDAwNyAxNi42MDggMi4zOTM2OCAxNi45MDI0IDIuNTY1MjkgMTcuMjY4NEg2Ljg5OTgzQzcuMDQ5MDQgMTYuOTUgNy4yOTE0NCAxNi42ODc2IDcuNTkyNjUgMTYuNTEwNFpNMi41NjQ0OSAxOC43MzI4SDYuOTAwMjNDNy4wNDk0MyAxOS4wNTA4IDcuMjkxODQgMTkuMzEyNCA3LjU5MjY1IDE5LjQ4OTZDNy42ODQyNiAyMS40OCA3Ljk0Mzg2IDIzLjM3MTYgOC4zNjg2OCAyNS4xMTRDOC4zMzg3MyAyNS4xNDQyIDguMzEyNTEgMjUuMTc4MiA4LjI4NjMgMjUuMjEyMkw4LjI4NjIyIDI1LjIxMjNMOC4yNjg0MiAyNS4yMzUyTDguMjU1NDggMjUuMjUxNkM0Ljg4NDE2IDIzLjkwNzYgMi40ODY0OCAyMS44OTE2IDEuNzM0MDYgMTkuNTY0NEMyLjA5OTI3IDE5LjM5MiAyLjM5Mjg4IDE5LjA5OCAyLjU2NDQ5IDE4LjczMjhaTTcuOTA2NjYgMjYuNzAwOEM1LjU5NDU5IDI1LjgwNDggMy42Nzg1MiAyNC42MDY0IDIuMzEzMjggMjMuMTkxMkMzLjk1NTMzIDI4LjEzNTYgNy44NjQyNiAzMi4wNDQ4IDEyLjgwNiAzMy42ODY0QzExLjM3OTYgMzIuMzA4NCAxMC4xNzE1IDMwLjM3MDggOS4yNzQ3MSAyOC4wMzRDOC41OTI2OSAyNy45MDQ4IDguMDUyNjcgMjcuMzc2OCA3LjkwNjY2IDI2LjcwMDhaTTE3LjI2NzggMzMuNDM0NEMxNi45MDIyIDMzLjYwNiAxNi42MDc4IDMzLjkgMTYuNDM1MyAzNC4yNjUyQzE0LjA4ODUgMzMuNTA1NiAxMi4wNTQ0IDMxLjA3MjQgMTAuNzA4NCAyNy42NTU2QzEwLjcxNjUgMjcuNjQ4NyAxMC43MjQ4IDI3LjY0MjEgMTAuNzMzMSAyNy42MzU1TDEwLjczMzEgMjcuNjM1NUMxMC43NDU5IDI3LjYyNTMgMTAuNzU4NiAyNy42MTUyIDEwLjc3MDggMjcuNjA0QzEyLjUwMzIgMjguMDMzNiAxNC4zODU3IDI4LjI5NzYgMTYuMzY2MSAyOC4zOTcyQzE2LjU0ODYgMjguNzg3NiAxNi44Njg2IDI5LjEwMDQgMTcuMjY3OCAyOS4yNjY4VjMzLjQzNDRaTTE2LjM2MzMgMjYuOTQxNkMxNi41NDU0IDI2LjU0ODQgMTYuODY2NiAyNi4yMzQgMTcuMjY3OCAyNi4wNjY4VjE5LjZDMTYuODY5NCAxOS40MzQgMTYuNTUwMiAxOS4xMjIgMTYuMzY3NyAxOC43MzI4SDEwLjAzMTVDOS44Mzc5MyAxOS4xNDY0IDkuNDg3NTIgMTkuNDY2NCA5LjA1NTEgMTkuNjIzNkM5LjE0ODMgMjEuMzgzMiA5LjM4ODcxIDIzLjA2MTIgOS43NTc1MiAyNC42MTY0QzEwLjYwMjggMjQuNjk0IDExLjI2NzYgMjUuMzcyNCAxMS4zMjE2IDI2LjIyNDhDMTIuODkwNCAyNi42MDEyIDE0LjU4NjEgMjYuODQ3MiAxNi4zNjMzIDI2Ljk0MTZaTTE3LjI2NzggMTYuNEMxNi44NjkgMTYuNTY2IDE2LjU0OTQgMTYuODc4NCAxNi4zNjY5IDE3LjI2ODRIMTAuMDMxOUM5LjgzODczIDE2Ljg1NDggOS40ODc5MiAxNi41MzM2IDkuMDU1MSAxNi4zNzY0QzkuMTU0NzEgMTQuNDg3NiA5LjQyMzExIDEyLjY5MiA5LjgzOTkzIDExLjA0MjRDMTAuNTMxMiAxMC45NDU2IDExLjA4NjQgMTAuNDQ2IDExLjI2NTIgOS43ODQ4QzEyLjkyODQgOS4zODA4IDE0LjczODEgOS4xMjc2IDE2LjYzNTQgOS4wNDMyQzE2Ljc5NTQgOS4yNzcyIDE3LjAxNSA5LjQ2NCAxNy4yNjc4IDkuNTk2NFYxNi40Wk0xNi40MDg1IDcuNTg4OEMxNi41NDEgNy4xMzA4IDE2Ljg1MzQgNi43NTQgMTcuMjY3OCA2LjUzNzJIMTcuMjY3NFYyLjU2NkMxNi45MDE0IDIuMzk0NCAxNi42MDc0IDIuMTAwNCAxNi40MzQ5IDEuNzM0OEMxNC4xNDUzIDIuNDc1NiAxMi4xNTQgNC44MTA0IDEwLjgxIDguMDk1NkMxMC44OTMyIDguMTc3MiAxMC45NjkyIDguMjY1NiAxMS4wMzQ0IDguMzYyQzEyLjcxMjggNy45NTA4IDE0LjUxODUgNy42ODQ0IDE2LjQwODUgNy41ODg4Wk0zMy43MzQ3IDEyLjkzMDRDMzIuMzY3NSAxMS41MDEyIDMwLjQ0MDIgMTAuMjg1NiAyOC4xMjk3IDkuMzY2NEMyOC4xMjk5IDkuMzYxMTcgMjguMTMwNyA5LjM1NjA0IDI4LjEzMTUgOS4zNTA5MUwyOC4xMzE1IDkuMzUwODhDMjguMTMyNCA5LjM0NTAyIDI4LjEzMzMgOS4zMzkxNyAyOC4xMzMzIDkuMzMzMkMyOC4xMzMzIDguNDE3NiAyNy40MjE3IDcuNjc2IDI2LjUyMjEgNy42MTI0QzI1LjYxODEgNS40MTk2IDI0LjQ0NCAzLjU4IDIzLjA3MDQgMi4yNjY0QzI4LjExNDkgMy44OTY0IDMyLjEwNDcgNy44ODU2IDMzLjczNDcgMTIuOTMwNFpNMzMuNDM0MyAxNy4yNjg0QzMzLjYwNTkgMTYuOTAyNCAzMy44OTk1IDE2LjYwODQgMzQuMjY0NyAxNi40MzZDMzMuNDk2NyAxNC4wNjEyIDMxLjAyMyAxMi4wMDYgMjcuNTQ1NyAxMC42NjI0QzI4LjAwNzcgMTIuNDM1NiAyOC4zMDM3IDE0LjM2MTIgMjguNDA3NyAxNi4zODI0QzI4LjgzMjIgMTYuNTQyIDI5LjE3NSAxNi44NjA4IDI5LjM2NTggMTcuMjY4NEgzMy40MzQzWk0xOC43MzE4IDIuNTY2QzE5LjA5NzggMi4zOTQ0IDE5LjM5MTggMi4xMDA0IDE5LjU2NDMgMS43MzQ4QzIxLjg1MzkgMi40NzU2IDIzLjg0MjggNC44MTA0IDI1LjE4OTIgOC4wOTU2QzI1LjEwNjQgOC4xNzY4IDI1LjAzMDggOC4yNjUyIDI0Ljk2NDggOC4zNjJDMjMuMzI1NiA3Ljk2MTIgMjEuNTY3MSA3LjY5ODggMTkuNzI3MSA3LjU5NzJDMTkuNTgyNyA3LjA4NiAxOS4yMTYyIDYuNjY4OCAxOC43MzE4IDYuNDY2OFYyLjU2NlpNMTkuNDkzNSA5LjA0ODRDMTkuMzA1NCA5LjMyMTIgMTkuMDQxNCA5LjUzOCAxOC43MzE4IDkuNjY2OFYxNi40NzA4QzE5LjA2NzQgMTYuNjQ2NCAxOS4zMzgyIDE2LjkyNDggMTkuNDk5NSAxNy4yNjg4SDI2LjIzMzdDMjYuMzg2NSAxNi45NDI0IDI2LjYzNzcgMTYuNjc1NiAyNi45NDkzIDE2LjQ5ODhDMjYuODU0NSAxNC41NjYgMjYuNTgzNyAxMi43MjY4IDI2LjE1OTMgMTEuMDQyNEMyNS40NjgxIDEwLjk0NTIgMjQuOTExNiAxMC40NDQ4IDI0LjczMzIgOS43ODMyQzIzLjEwNzYgOS4zOSAyMS4zNDM1IDkuMTM4NCAxOS40OTM1IDkuMDQ4NFpNMTguNzMxOCAxOS41Mjk2QzE5LjA2NyAxOS4zNTQ0IDE5LjMzNzQgMTkuMDc2IDE5LjQ5ODYgMTguNzMyOEgyNi4yMzQ1QzI2LjM4NzMgMTkuMDU4NCAyNi42Mzg1IDE5LjMyNDQgMjYuOTQ5MyAxOS41MDE2QzI2Ljg2MTMgMjEuMzA0OCAyNi42MTk3IDIzLjAyNDggMjYuMjQyNSAyNC42MTY0QzI1LjM5NjQgMjQuNjkzNiAyNC43MzA4IDI1LjM3MzIgMjQuNjc3NiAyNi4yMjZDMjMuMDcgMjYuNjEwNCAyMS4zMjk1IDI2Ljg1NzIgMTkuNTA1MSAyNi45NDY4QzE5LjM0NSAyNi41OTcyIDE5LjA3MSAyNi4zMTQ4IDE4LjczMTQgMjYuMTM3MlYxOS41Mjk2SDE4LjczMThaTTE4LjczMTggMzMuNDM0QzE5LjA5NzggMzMuNjA1NiAxOS4zOTE4IDMzLjg5OTYgMTkuNTY0MyAzNC4yNjUyQzIxLjkxMTUgMzMuNTA1NiAyMy45NDUyIDMxLjA3MjQgMjUuMjkxMiAyNy42NTU2QzI1LjI4NDMgMjcuNjQ5OSAyNS4yNzczIDI3LjY0NDMgMjUuMjcwMiAyNy42Mzg3QzI1LjI1NjEgMjcuNjI3NSAyNS4yNDE5IDI3LjYxNjMgMjUuMjI4OCAyNy42MDRDMjMuNDU2NCAyOC4wNDQgMjEuNTI3MSAyOC4zMTA4IDE5LjQ5NTggMjguNDA0QzE5LjMzNSAyOC43NDUyIDE5LjA2NTQgMjkuMDIxMiAxOC43MzE4IDI5LjE5NjRWMzMuNDM0Wk0yMy4wNzMyIDMzLjczMkMyNC41MTggMzIuMzQ4IDI1Ljc0ODEgMzAuMzg5MiAyNi42NjczIDI4LjA0QzI3LjM3NTcgMjcuOTI5NiAyNy45NDE3IDI3LjM5NiAyOC4wOTIxIDI2LjcwMkMzMC40MDIyIDI1LjgwNiAzMi4zMTk1IDI0LjYwNjggMzMuNjg1OSAyMy4xOTEyQzMyLjAzMzEgMjguMTc4NCAyOC4wNzIxIDMyLjExNjQgMjMuMDczMiAzMy43MzJaTTI3LjczMyAyNS4yMzc3QzI3LjczNjkgMjUuMjQyNSAyNy43NDA3IDI1LjI0NzIgMjcuNzQ0NSAyNS4yNTJDMzEuMTE1OCAyMy45MDcyIDMzLjUxMTkgMjEuODkwNCAzNC4yNjUxIDE5LjU2NEMzMy45MDAzIDE5LjM5MTYgMzMuNjA2NyAxOS4wOTggMzMuNDM1MSAxOC43MzI4SDI5LjM2NUMyOS4xNzQyIDE5LjE0IDI4LjgzMTggMTkuNDU4NCAyOC40MDc3IDE5LjYxNzZDMjguMzA4NSAyMS41NDYgMjguMDMxNyAyMy4zODQ4IDI3LjYwNDUgMjUuMDkxMkMyNy42NTE3IDI1LjEzNjYgMjcuNjkyMiAyNS4xODY5IDI3LjczMyAyNS4yMzc3WiIgZmlsbD0iI0ZGRkZGRiIvPgo8L3N2Zz4K"
                                         />
                                     </div>
-                                    <div class="WhyGo-reasonText">
-                                        <h3 class="WhyGo-reasonTitle">
+                                    <div class="Features-reasonText">
+                                        <h3 class="Features-reasonTitle">
                                             Systems Integration &amp;
                                             Enhancement
                                         </h3>
@@ -482,12 +500,12 @@
                                 </div>
                             </li>
                             <li
-                                class="WhyGo-reason"
+                                class="Features-reason"
                                 id="applied-machine-learning"
                             >
-                                <div class="WhyGo-reasonDetails">
+                                <div class="Features-reasonDetails">
                                     <div
-                                        class="WhyGo-reasonIcon"
+                                        class="Features-reasonIcon"
                                         role="presentation"
                                     >
                                         <img
@@ -495,8 +513,8 @@
                                             src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzYiIGhlaWdodD0iMzYiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGgKICAgIGQ9Ik0xOCAxM2E1IDUgMCAxMDAgMTAgNSA1IDAgMDAwLTEwem0wIDljLTIgMC00LTItNC00czItNCA0LTQgNCAyIDQgNC0yIDQtNCA0eiIKICAgIGZpbGw9IiNGRkZGRkYiCiAgLz4KICA8cGF0aAogICAgZD0iTTMxIDIybC0xLTEtMi0xYTExIDExIDAgMDAwLTRsMS0xYzItMSAyLTIgMS0zbC0xLTItMi0xaC0xbC0xIDEtNC0yVjZsLTItMmgtMmMtMiAwLTMgMS0zIDJ2MmwtNCAyLTEtMUg4bC0yIDEtMSAydjJsMSAxIDEgMWExMSAxMSAwIDAwMCA0bC0xIDFjLTEgMS0yIDItMSAzbDEgMiAyIDFoMWwxLTEgNSAydjJjMCAxIDAgMiAyIDJoMmwyLTJ2LTJsNC0yIDEgMWgybDEtMSAxLTIgMS0yem0tMiAxbC0xIDJ2MWgtMWwtMi0ydjFsLTUgMnYzbC0xIDFoLTJsLTEtMXYtMmwtMS0xLTQtMi0yIDFIOGwtMS0xLTEtMiAxLTEgMS0xYTkgOSAwIDAxMC01bDEtMS0zLTF2LTFsMS0yIDEtMWgxbDIgMnYtMWw0LTJWNmwyLTFoMmwxIDF2M2w0IDIgMSAxIDItMiAxIDEgMSAydjFsLTIgMXY2bDIgMSAxIDFoLTF6IgogICAgZmlsbD0iI0ZGRkZGRiIKICAvPgogIDxwYXRoCiAgICBkPSJNOCA0YzUtNCAxMi00IDE4LTFsLTIgMSA2IDEtMy01djJDMjEtMSAxMy0xIDcgM3YxaDF6TTMgOWwxIDIgMS02LTUgMyAyIDFjLTMgNi0zIDEzIDEgMTloMXYtMUMwIDIyIDAgMTUgMyA5ek0yNyAzMmMtNSA0LTEyIDQtMTggMWwyLTEtNi0xIDMgNSAxLTIgOSAyYzMgMCA3LTEgMTAtM3YtMWgtMXpNMzMgN2gtMXYxYzQgNSA0IDEyIDEgMThsLTEtMi0xIDYgNS0zaC0yYzMtNiAzLTE0LTEtMjB6IgogICAgZmlsbD0iI0ZGRkZGRiIKICAvPgo8L3N2Zz4K"
                                         />
                                     </div>
-                                    <div class="WhyGo-reasonText">
-                                        <h3 class="WhyGo-reasonTitle">
+                                    <div class="Features-reasonText">
+                                        <h3 class="Features-reasonTitle">
                                             Applied Machine Learning
                                         </h3>
                                         <p>
@@ -515,19 +533,19 @@
                         </ul>
                     </div>
                 </section>
-                <section class="WhyGo Differentiators" id="differentiators">
-                    <div class="WhyGo-gridContainer Container">
-                        <div class="WhyGo-header">
-                            <h2 class="WhyGo-headerH2">Differentiators</h2>
+                <section class="Features Differentiators" id="differentiators">
+                    <div class="Features-gridContainer Container">
+                        <div class="Features-header">
+                            <h2 class="Features-headerH2">Differentiators</h2>
                         </div>
-                        <ul class="WhyGo-reasons">
+                        <ul class="Features-reasons">
                             <li
-                                class="WhyGo-reason"
+                                class="Features-reason"
                                 id="full-spectrum-technical-depth"
                             >
-                                <div class="WhyGo-reasonDetails">
+                                <div class="Features-reasonDetails">
                                     <div
-                                        class="WhyGo-reasonIcon"
+                                        class="Features-reasonIcon"
                                         role="presentation"
                                     >
                                         <svg
@@ -546,8 +564,8 @@
                                             <path d="M4 25l14 7 14-7" />
                                         </svg>
                                     </div>
-                                    <div class="WhyGo-reasonText">
-                                        <h3 class="WhyGo-reasonTitle">
+                                    <div class="Features-reasonText">
+                                        <h3 class="Features-reasonTitle">
                                             Full-Spectrum Technical Depth
                                         </h3>
                                         <p>
@@ -565,12 +583,12 @@
                                 </div>
                             </li>
                             <li
-                                class="WhyGo-reason"
+                                class="Features-reason"
                                 id="senior-level-engagement"
                             >
-                                <div class="WhyGo-reasonDetails">
+                                <div class="Features-reasonDetails">
                                     <div
-                                        class="WhyGo-reasonIcon"
+                                        class="Features-reasonIcon"
                                         role="presentation"
                                     >
                                         <svg
@@ -589,8 +607,8 @@
                                             <path d="m24 20 2 2 4-4" />
                                         </svg>
                                     </div>
-                                    <div class="WhyGo-reasonText">
-                                        <h3 class="WhyGo-reasonTitle">
+                                    <div class="Features-reasonText">
+                                        <h3 class="Features-reasonTitle">
                                             Senior-Level Engagement
                                         </h3>
                                         <p>
@@ -604,10 +622,10 @@
                                     </div>
                                 </div>
                             </li>
-                            <li class="WhyGo-reason" id="pragmatic-engineering">
-                                <div class="WhyGo-reasonDetails">
+                            <li class="Features-reason" id="pragmatic-engineering">
+                                <div class="Features-reasonDetails">
                                     <div
-                                        class="WhyGo-reasonIcon"
+                                        class="Features-reasonIcon"
                                         role="presentation"
                                     >
                                         <svg
@@ -625,8 +643,8 @@
                                             <path d="m9 27 1.5 1.5" />
                                         </svg>
                                     </div>
-                                    <div class="WhyGo-reasonText">
-                                        <h3 class="WhyGo-reasonTitle">
+                                    <div class="Features-reasonText">
+                                        <h3 class="Features-reasonTitle">
                                             Pragmatic Engineering
                                         </h3>
                                         <p>
@@ -644,18 +662,18 @@
                         </ul>
                     </div>
                 </section>
-                <section class="GettingStartedGo" id="contact">
-                    <div class="GettingStartedGo-gridContainer Container">
-                        <div class="GettingStartedGo-header">
-                            <h2 class="GettingStartedGo-headerH2">
+                <section class="Contact" id="contact">
+                    <div class="Contact-gridContainer Container">
+                        <div class="Contact-header">
+                            <h2 class="Contact-headerH2">
                                 Let’s Talk
                             </h2>
-                            <p class="GettingStartedGo-headerDesc">
+                            <p class="Contact-headerDesc">
                                 For inquiries regarding our capabilities or to
                                 discuss a specific project, please feel free to
                                 reach out via email.
                             </p>
-                            <p class="GettingStartedGo-ctas">
+                            <p class="Contact-ctas">
                                 <a
                                     class="Button Button--primary"
                                     href="mailto:sales@curvetechnologies.org"
