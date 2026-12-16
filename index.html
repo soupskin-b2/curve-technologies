@@ -147,18 +147,6 @@
                 height: 3rem;
                 width: 3rem;
             }
-            /* The name shows beside the logo once there's room for it. */
-            .Header-name {
-                display: none;
-                font-size: 1.125rem;
-                font-weight: 500;
-                white-space: nowrap;
-            }
-            @media (min-width: 40rem) {
-                .Header-name {
-                    display: inline;
-                }
-            }
             .Header-contact {
                 font-weight: 500;
                 padding: 0.5rem 0;
@@ -395,9 +383,8 @@
                 Skip to main content
             </a>
             <nav class="Header-nav Container">
-                <a aria-label="Curve Technologies" class="Header-brand" href="#top">
-                    <img alt="" class="Header-logo" src="assets/logo.svg" />
-                    <span class="Header-name">Curve Technologies</span>
+                <a class="Header-brand" href="#top">
+                    <img alt="Curve Technologies" class="Header-logo" src="assets/logo.svg" />
                 </a>
                 <a class="Header-contact" href="mailto:sales@curvetechnologies.org"
                     >Contact</a
